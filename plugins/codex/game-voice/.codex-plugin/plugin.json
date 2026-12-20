@@ -1,6 +1,6 @@
 {
   "name": "game-voice",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Voice a whole game with Notevibes text-to-speech: finds the lines, casts a voice per character, checks the cost, saves one audio file per line.",
   "author": {
     "name": "Notevibes",

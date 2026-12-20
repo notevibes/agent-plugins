@@ -2,10 +2,7 @@
   "mcpServers": {
     "notevibes": {
       "type": "http",
-      "url": "https://notevibes.com/api/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://notevibes.com/api/mcp"
     }
   }
 }

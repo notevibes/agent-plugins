@@ -1,6 +1,6 @@
 {
   "name": "game-voice",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Voice a whole game with Notevibes text-to-speech: finds the lines, casts a voice per character, checks the cost, saves one audio file per line.",
   "author": {
     "name": "Notevibes",
@@ -18,15 +18,6 @@
     "dialogue",
     "mcp"
   ],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Notevibes API key",
-      "description": "A write key from notevibes.com/developer (starts with nvb_). The free plan works.",
-      "required": true,
-      "sensitive": true
-    }
-  },
   "privacyPolicyUrl": "https://notevibes.com/privacy",
   "icon": "./.claude-plugin/icon.png"
 }

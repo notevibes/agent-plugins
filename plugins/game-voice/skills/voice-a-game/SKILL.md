@@ -7,6 +7,8 @@ description: Voice a game's dialogue with Notevibes text-to-speech. Use when the
 
 You have the Notevibes MCP tools: `list_voices`, `estimate_speech_cost`, `create_speech`, `get_speech_job`, `list_speech_jobs`, `get_balance`, `get_usage`. Follow these steps in order. Ask the user only where a step says so.
 
+If the tools are not connected yet, or a call says to sign in, tell the user to sign in to Notevibes in the browser: the agent opens the sign-in page on first use, and they click Allow. No API key is needed.
+
 ## 1. Find the lines
 
 Look through the project for spoken dialogue: dialogue JSON/YAML/CSV files, Ink or Yarn scripts, localization tables, cutscene scripts, or strings in code. Build one list of lines, each with:
@@ -35,7 +37,7 @@ Use tags where the scene calls for them, not on every line. Put a short `style` 
 
 ## 4. Check the cost first
 
-Call `estimate_speech_cost` with the same `lines` you will send, and `get_balance`. Tell the user the credits it will take, their balance, and any `warnings` (tags that will not be performed). Wait for the user to say go. If the batch is large and not urgent, offer `delivery: "overnight"`: it costs half and arrives within a day (Chirp3-HD catalog and library voices only). Do not promise a time for overnight jobs.
+Call `estimate_speech_cost` with the same `lines` you will send, and `get_balance`. Tell the user the credits it will take, their balance, and any `warnings` (tags that will not be performed). Wait for the user to say go. If the balance is short (`sufficient` is false), show the cost, the balance and the `topUpUrl` link, and wait until the user has topped up. Never retry in a loop. If the batch is large and not urgent, offer `delivery: "overnight"`: it costs half and arrives within a day (Chirp3-HD catalog and library voices only). Do not promise a time for overnight jobs.
 
 ## 5. Make the audio
 
