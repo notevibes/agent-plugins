@@ -1,6 +1,6 @@
 {
   "name": "game-voice",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Game dialogue pipeline: finds every spoken line in the project, writes a dialogue sheet with stable line ids, subtitles and a cast sheet the game can load, and can voice the lines with Notevibes stock voices (no voice cloning), one audio file per line.",
   "author": {
     "name": "Notevibes",
