@@ -17,7 +17,7 @@ Follow these steps in order. Ask the user only where a step says so.
 
 ## 1. Find every dialogue line
 
-Look through the project for spoken dialogue: dialogue JSON/YAML/CSV files, Ink (`.ink`) or Yarn (`.yarn`) scripts, localization tables, cutscene scripts, engine files (Unity assets and ScriptableObjects, Godot `.tres`/`.tscn`, Unreal DataTables, Ren'Py `.rpy`), and strings in code. For each line note:
+Look through the project for spoken dialogue: dialogue JSON/YAML/CSV files, Ink (`.ink`) and other dialogue-script files, localization tables, cutscene scripts, engine files (Unity assets and ScriptableObjects, Godot `.tres`/`.tscn`, Unreal DataTables, Ren'Py `.rpy`), and strings in code. For each line note:
 
 - `id`: stable and file-safe, such as `guard_01` or `act1_mira_03`. If the game already has line ids, keep them as they are.
 - `character`: who says it.
@@ -31,7 +31,7 @@ Tell the user how many lines, characters and scenes you found, and in which file
 
 Write one dialogue sheet into the repo that the game code can load, for example `dialogue/lines.csv` (columns `id,character,scene,text,notes`) or `dialogue/lines.json` (an array of objects with the same fields). Use the format that fits the engine and the project's existing data; ask the user if it is not clear.
 
-Ids must be unique and must not change between runs: later steps and the game key everything on them. If the original files can carry an id per line (Ink/Yarn tags, a JSON field), offer to add the ids there too so the source and the sheet stay linked.
+Ids must be unique and must not change between runs: later steps and the game key everything on them. If the original files can carry an id per line (script tags, a JSON field), offer to add the ids there too so the source and the sheet stay linked.
 
 ## 3. Write subtitles and the cast sheet
 
