@@ -9,7 +9,7 @@
     {
       "name": "game-voice",
       "source": "./plugins/game-voice",
-      "description": "Voice a whole game with Notevibes: a voice per character, acting tags, one audio file per line."
+      "description": "Game dialogue pipeline: dialogue sheet, subtitles and cast sheet from your project's lines, with optional speech in Notevibes stock voices (no voice cloning)."
     }
   ]
 }

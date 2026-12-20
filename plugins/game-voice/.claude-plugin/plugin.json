@@ -1,7 +1,7 @@
 {
   "name": "game-voice",
-  "version": "0.2.0",
-  "description": "Voice a whole game with Notevibes text-to-speech: finds the lines, casts a voice per character, checks the cost, saves one audio file per line.",
+  "version": "0.3.0",
+  "description": "Game dialogue pipeline: finds every spoken line in the project, writes a dialogue sheet with stable line ids, subtitles and a cast sheet the game can load, and can voice the lines with Notevibes stock voices (no voice cloning), one audio file per line.",
   "author": {
     "name": "Notevibes",
     "url": "https://notevibes.com"
@@ -10,12 +10,13 @@
   "repository": "https://github.com/notevibes/agent-plugins",
   "license": "MIT",
   "keywords": [
+    "game",
+    "dialogue",
+    "subtitles",
+    "npc",
+    "localization",
     "tts",
     "text-to-speech",
-    "game",
-    "voice",
-    "npc",
-    "dialogue",
     "mcp"
   ],
   "privacyPolicyUrl": "https://notevibes.com/privacy",

@@ -1,13 +1,15 @@
 # Notevibes agent plugins
 
-Plugins that let AI coding agents use [Notevibes](https://notevibes.com) text-to-speech on their own.
+Plugins that let AI coding agents use [Notevibes](https://notevibes.com) on their own.
 
 ## game-voice
 
-Voice a whole game from your coding agent. One install gives the agent:
+A game dialogue pipeline for your coding agent. One install gives the agent:
 
-- **The Notevibes MCP server** (`https://notevibes.com/api/mcp`): list voices with samples, estimate the cost, make speech, follow jobs, read your balance and usage.
-- **The `voice-a-game` skill**: find the dialogue in your project, cast one voice per character, add acting tags like `[sighs]` and `[whispers]`, check the cost with you first, then save one MP3 per line (named by the line id) into your assets folder.
+- **The `game-dialogue` skill**: finds every spoken line in your project (scripts, JSON/YAML/CSV, Ink/Yarn, engine files), writes a dialogue sheet with stable line ids the game can load, subtitles per line and a cast sheet, then wires them into your assets. Optionally it voices the lines with Notevibes stock voices, one MP3 per line id, after showing you the cost.
+- **The Notevibes MCP server** (`https://notevibes.com/api/mcp`), used for the optional speech step: list stock voices with samples, estimate the cost, make speech, follow jobs, read your balance and usage.
+
+Speech uses stock voices only. There is no voice cloning, and the agent will not imitate real or named people.
 
 No API key needed: you sign in to Notevibes in the browser and click Allow. New accounts start with free credits.
 
@@ -47,9 +49,9 @@ Add a custom connector with the URL `https://notevibes.com/api/mcp`, then sign i
 
 ### Then ask your agent
 
-- "Find a gruff, tired old guard voice and a sharp young thief voice on Notevibes. Play me the samples."
-- "Voice every line in dialogue/act1.json. Each character keeps one voice. Save the files in assets/voice/act1."
-- "Before you start, tell me what it will cost."
+- "Find all the dialogue in this project and build a dialogue sheet with line ids, subtitles and a cast sheet."
+- "Voice act 1 with stock voices. Each character keeps one voice. Save the files in assets/voice/act1."
+- "Before you voice anything, tell me what it will cost."
 
 If your balance runs short, the agent shows you the cost, your balance and a link to buy credits, then waits.
 

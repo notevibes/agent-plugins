@@ -1,0 +1,63 @@
+---
+name: game-dialogue
+description: "Build a game's dialogue pipeline: find every spoken line in the project, write a dialogue sheet with stable line ids, subtitles and a cast sheet the game can load, and optionally voice the lines with Notevibes stock voices (no voice cloning). Use when the user wants dialogue data, subtitles, NPC lines organised, or spoken dialogue for a game."
+---
+
+# Game dialogue pipeline
+
+This skill turns the dialogue scattered through a game project into data the game can load: a dialogue sheet, subtitles and a cast sheet. Voicing the lines is one optional step at the end, using Notevibes stock voices only.
+
+Follow these steps in order. Ask the user only where a step says so.
+
+## Rules
+
+- **Stock voices only.** Use only voice ids returned by `list_voices`. Never clone a voice, never build a voice from a recording, and never imitate a real or named person (an actor, a celebrity, a public figure), even if the user asks. If they ask, say this tool only uses stock voices and offer the closest stock voice by description (age, tone, accent).
+- **Do not change the words** of the script unless the user asks.
+- **Nothing is charged** until the user has seen the cost and said go (step 4).
+
+## 1. Find every dialogue line
+
+Look through the project for spoken dialogue: dialogue JSON/YAML/CSV files, Ink (`.ink`) or Yarn (`.yarn`) scripts, localization tables, cutscene scripts, engine files (Unity assets and ScriptableObjects, Godot `.tres`/`.tscn`, Unreal DataTables, Ren'Py `.rpy`), and strings in code. For each line note:
+
+- `id`: stable and file-safe, such as `guard_01` or `act1_mira_03`. If the game already has line ids, keep them as they are.
+- `character`: who says it.
+- `scene`: the scene, act, level or conversation it belongs to.
+- `text`: exactly what is said, without stage directions that should not be read aloud.
+- `notes`: stage directions, context or emotion, if any.
+
+Tell the user how many lines, characters and scenes you found, and in which files. If the dialogue is spread over many files, ask which scene or act to start with.
+
+## 2. Write the dialogue sheet
+
+Write one dialogue sheet into the repo that the game code can load, for example `dialogue/lines.csv` (columns `id,character,scene,text,notes`) or `dialogue/lines.json` (an array of objects with the same fields). Use the format that fits the engine and the project's existing data; ask the user if it is not clear.
+
+Ids must be unique and must not change between runs: later steps and the game key everything on them. If the original files can carry an id per line (Ink/Yarn tags, a JSON field), offer to add the ids there too so the source and the sheet stay linked.
+
+## 3. Write subtitles and the cast sheet
+
+- **Subtitles:** write caption data per line in the format the game uses: the engine's own localization or subtitle format if it has one, otherwise one SRT file per scene (`dialogue/subtitles/<scene>.srt`) or a `subtitle` field in the sheet. Keep the line id with each entry. If lines are voiced later, update the timings from the audio lengths.
+- **Cast sheet:** write `dialogue/cast.json` with one entry per character: name, a short description (age, temperament, way of speaking, from the script), the scenes they appear in and their line count. The `voice` and `style` fields stay empty until step 4.
+
+Show the user a short summary of the sheet, subtitles and cast. Steps 1 to 3 are a complete result on their own; ask whether they also want the lines voiced.
+
+## 4. Optional: voice the lines with stock voices
+
+Only if the user wants spoken dialogue. You have the Notevibes MCP tools: `list_voices`, `estimate_speech_cost`, `create_speech`, `get_speech_job`, `list_speech_jobs`, `get_balance`, `get_usage`. If they are not connected yet, or a call says to sign in, tell the user to sign in to Notevibes in the browser: the agent opens the sign-in page on first use, and they click Allow. No API key is needed.
+
+**Cast.** Call `list_voices` with the game's `locale` (for example `en-US`) and, if it helps, `gender`. Match each main character's description in the cast sheet to two or three stock voices and give the user their `sampleUrl` links to listen to. Let the user choose; minor characters can take your pick. Write the chosen voice id and a short `style` ("weary, low, slow") into `dialogue/cast.json`. Each character keeps one voice for the whole game.
+
+**Acting.** Natural voices (ids with `Chirp3-HD`) perform inline bracket tags: sounds and pauses anywhere (`[laughs]`, `[sighs]`, `[short pause]`, `[long pause]`), a mood at the very start of a line (`[whispers]`, `[tense]`; a mood tag later in the line is dropped), and `[pronounce Nguyen as win]` for names the voice gets wrong. Use them where the line's notes call for them, not on every line. Tags go only in the text sent for speech, never into the dialogue sheet or subtitles.
+
+**Cost first.** Call `estimate_speech_cost` with the same `lines` you will send, and `get_balance`. Tell the user the credits it will take, their balance, and any `warnings` (tags that will not be performed). Wait for the user to say go. If the balance is short (`sufficient` is false), show the cost, the balance and the `topUpUrl` link, and wait until the user has topped up. Never retry in a loop. If the batch is large and not urgent, offer `delivery: "overnight"`: it costs half and arrives within a day (Chirp3-HD voices only). Do not promise a time for overnight jobs.
+
+**Make the audio.** Call `create_speech` with `lines`: one entry per line with its sheet `id`, `text`, `voice` and `style`. Send one request per scene or act, and give each request an `idempotencyKey` (for example `act1-v1`) so a retry does not charge twice. Poll `get_speech_job` until `status` is `completed` or `failed`. When completed, download `result.zipUrl` right away (the link lasts one hour; call `get_speech_job` again for a fresh one) and unzip it into the folder the user wants, by default `assets/voice/<scene>/`. The ZIP holds one MP3 per line, named by its line id, plus `index.json`. Keep `index.json`.
+
+## 5. Wire it into the game
+
+Connect the data to the game: point the engine's dialogue system, localization table or asset manifest at the dialogue sheet and subtitles, and, if lines were voiced, fill each line's audio path (`assets/voice/<scene>/<id>.mp3`) in the sheet or the engine's manifest. Follow the project's existing loading code; if there is none, tell the user where the files are and how they map to the line ids.
+
+Report what was written (sheet, subtitles, cast), what was voiced, where the files are and what it cost.
+
+## Changing lines later
+
+When the user edits lines, update the dialogue sheet and subtitles first. If the lines are voiced, voice only the lines that changed, with the same stock voice from the cast sheet and the same ids, so the new files replace the old ones.
