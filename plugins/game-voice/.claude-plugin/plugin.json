@@ -19,5 +19,7 @@
     "mcp"
   ],
   "privacyPolicyUrl": "https://notevibes.com/privacy",
+  "supportUrl": "https://notevibes.com/contact",
+  "termsOfServiceUrl": "https://notevibes.com/terms",
   "icon": "./.claude-plugin/icon.png"
 }

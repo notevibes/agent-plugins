@@ -1,6 +1,6 @@
 ---
 name: voice-a-game
-description: Voice a game's dialogue with Notevibes text-to-speech. Use when the user wants voice acting, NPC voices, narration or spoken dialogue for a game: find the lines in the project, cast a voice per character, add acting tags, check the cost, then save one audio file per line into the game's assets.
+description: "Voice a game's dialogue with Notevibes text-to-speech. Use when the user wants voice acting, NPC voices, narration or spoken dialogue for a game: find the lines in the project, cast a voice per character, add acting tags, check the cost, then save one audio file per line into the game's assets."
 ---
 
 # Voice a game with Notevibes
