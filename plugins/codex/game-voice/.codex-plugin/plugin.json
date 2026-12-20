@@ -1,0 +1,23 @@
+{
+  "name": "game-voice",
+  "version": "0.1.0",
+  "description": "Voice a whole game with Notevibes text-to-speech: finds the lines, casts a voice per character, checks the cost, saves one audio file per line.",
+  "author": {
+    "name": "Notevibes",
+    "url": "https://notevibes.com"
+  },
+  "homepage": "https://notevibes.com/game-voice-api",
+  "repository": "https://github.com/notevibes/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "tts",
+    "text-to-speech",
+    "game",
+    "voice",
+    "npc",
+    "dialogue",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

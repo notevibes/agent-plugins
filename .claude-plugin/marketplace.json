@@ -1,0 +1,15 @@
+{
+  "name": "notevibes",
+  "description": "Notevibes plugins for AI coding agents",
+  "owner": {
+    "name": "Notevibes",
+    "url": "https://notevibes.com"
+  },
+  "plugins": [
+    {
+      "name": "game-voice",
+      "source": "./plugins/game-voice",
+      "description": "Voice a whole game with Notevibes: a voice per character, acting tags, one audio file per line."
+    }
+  ]
+}
