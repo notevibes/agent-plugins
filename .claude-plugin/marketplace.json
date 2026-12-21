@@ -9,7 +9,7 @@
     {
       "name": "game-voice",
       "source": "./plugins/game-voice",
-      "description": "Game dialogue pipeline: dialogue sheet, subtitles and cast sheet from your project's lines, with optional speech in Notevibes stock voices (no voice cloning)."
+      "description": "Game dialogue and NPC voices: dialogue sheet, subtitles and cast sheet from your project's lines, voiced with Notevibes AI text to speech in stock voices (no voice cloning)."
     }
   ]
 }

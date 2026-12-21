@@ -2,7 +2,7 @@
   "mcpServers": {
     "notevibes": {
       "type": "http",
-      "url": "https://notevibes.com/api/mcp"
+      "url": "https://notevibes.com/api/mcp/via/codex-plugin"
     }
   }
 }
