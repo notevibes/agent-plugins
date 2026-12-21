@@ -1,6 +1,6 @@
 {
   "name": "game-voice",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Game dialogue and NPC voices: finds every spoken line in the project, writes a dialogue sheet with stable line ids, subtitles and a cast sheet the game can load, and voices characters and NPCs with Notevibes AI text to speech (about 2,000 stock voices in 30+ languages, no voice cloning), one audio file per line.",
   "author": {
     "name": "Notevibes",

@@ -2,7 +2,7 @@
   "mcpServers": {
     "notevibes": {
       "type": "http",
-      "url": "https://notevibes.com/api/mcp/via/claude-plugin"
+      "url": "https://notevibes.com/api/mcp"
     }
   }
 }
