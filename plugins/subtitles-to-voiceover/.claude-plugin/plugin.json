@@ -1,0 +1,29 @@
+{
+  "name": "subtitles-to-voiceover",
+  "displayName": "Subtitles to Voiceover",
+  "version": "0.1.0",
+  "description": "Turn your subtitles into a voiceover that matches your video. Give Claude an SRT or VTT file: it can translate it, helps you choose a voice, and puts every line at the right time. You see which lines fit and which are too long, then download one audio track for your video. Uses Notevibes AI voices (stock voices, no voice cloning).",
+  "author": {
+    "name": "Notevibes",
+    "url": "https://notevibes.com"
+  },
+  "homepage": "https://notevibes.com",
+  "repository": "https://github.com/notevibes/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "srt",
+    "vtt",
+    "subtitles",
+    "dubbing",
+    "voiceover",
+    "video",
+    "translation",
+    "timeline",
+    "ai-voice",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://notevibes.com/privacy",
+  "supportUrl": "https://notevibes.com/contact",
+  "termsOfServiceUrl": "https://notevibes.com/terms",
+  "icon": "./.claude-plugin/icon.png"
+}
