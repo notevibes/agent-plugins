@@ -1,8 +1,8 @@
 {
   "name": "audiobook-creator",
   "displayName": "Audiobook Creator",
-  "version": "0.1.0",
-  "description": "Turn your book into an audiobook where every character has their own voice. Give Claude your manuscript: it finds the narrator and the characters, shows you who says each line, and suggests a voice for each one. You listen, choose, and get the audio chapter by chapter. Uses Notevibes AI voices (stock voices, no voice cloning).",
+  "version": "0.2.0",
+  "description": "Prepare your book for audiobook production. Claude splits the manuscript into chapters, finds the characters and who says each line, and builds a production book: cast list, script, pronunciation guide and running times. Record from it yourself, give it to a narrator, or have it read by Notevibes stock AI voices (no voice cloning).",
   "author": {
     "name": "Notevibes",
     "url": "https://notevibes.com"
@@ -12,7 +12,8 @@
   "license": "MIT",
   "keywords": [
     "audiobook",
-    "narration",
+    "script",
+    "pronunciation",
     "book",
     "manuscript",
     "characters",
