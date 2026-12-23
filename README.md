@@ -2,6 +2,11 @@
 
 Plugins that let AI coding agents use [Notevibes](https://notevibes.com) on their own.
 
+## Folders
+
+- `plugins/`: the Claude plugins.
+- `openai/`: the ChatGPT and Codex plugins. They use the same Notevibes server through their own address, which never offers to sell credits in the chat.
+
 ## game-voice
 
 A game dialogue pipeline for your coding agent. One install gives the agent:
@@ -53,7 +58,7 @@ Add a custom connector with the URL `https://notevibes.com/api/mcp`, then sign i
 - "Voice act 1 with stock voices. Each character keeps one voice. Save the files in assets/voice/act1."
 - "Before you voice anything, tell me what it will cost."
 
-If your balance runs short, the agent shows you the cost, your balance and a link to buy credits, then waits.
+If your balance runs short, the agent tells you how many credits are missing, then waits.
 
 ### Other agents and scripts
 

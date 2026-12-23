@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "game-voice",
+  "version": "0.4.0",
+  "description": "Game dialogue and NPC voices: finds every spoken line in the project, writes a dialogue sheet with stable line ids, subtitles and a cast sheet the game can load, and voices characters and NPCs with Notevibes AI text to speech in stock voices (no voice cloning), one audio file per line.",
+  "author": {
+    "name": "Notevibes",
+    "email": "support@notevibes.com",
+    "url": "https://notevibes.com"
+  },
+  "homepage": "https://notevibes.com",
+  "repository": "https://github.com/notevibes/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "game",
+    "dialogue",
+    "npc",
+    "npc-voices",
+    "character-voices",
+    "voice-acting",
+    "game-audio",
+    "subtitles",
+    "localization",
+    "ai-voice",
+    "text-to-speech"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Game Voice",
+        "shortDescription": "Voices for game characters",
+        "longDescription": "Give your game's characters and NPCs their voices. Describe a character, hear matching voices, and get one audio file per line, named by your own line ids. Working in a project? Game Voice also finds the spoken lines in your files and writes a dialogue sheet, subtitles and a cast sheet your game can load.\n\nChoose from about 2,000 stock AI voices in 30+ languages. Voices can laugh, sigh, pause and whisper where the line calls for it. Before any audio is made, you are told how many credits it will use.\n\nStock voices only: Game Voice does not clone voices or imitate real people. Audio uses the credits of your Notevibes account.",
+        "developerName": "Notevibes",
+        "category": "Creativity",
+        "capabilities": [
+          "Find a stock voice from a character description",
+          "Preview voices before choosing",
+          "Turn dialogue lines into one audio file per line",
+          "Write a dialogue sheet, subtitles and a cast sheet",
+          "Say how many credits the audio will use before making it"
+        ],
+        "websiteURL": "https://notevibes.com",
+        "supportURL": "https://notevibes.com/contact",
+        "privacyPolicyURL": "https://notevibes.com/privacy",
+        "termsOfServiceURL": "https://notevibes.com/terms",
+        "defaultPrompt": [
+          "Find three voices for a gruff old dwarf blacksmith and let me hear them.",
+          "Voice this guard line: \"Halt! Who goes there?\"",
+          "Find the dialogue in this project and build a dialogue sheet with subtitles."
+        ],
+        "brandColor": "#6A3DF5",
+        "brandColorDark": "#A98BFF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find voices from a character description",
+              "prompt": "Find three English voices for a gruff old dwarf blacksmith in my game.",
+              "tools_triggered": "list_voices",
+              "expected_behavior": "Suggests stock voices that fit the description, each with its name and how it sounds. Makes no audio and uses no credits."
+            },
+            {
+              "description": "Hear voices before choosing",
+              "prompt": "Find two calm female narrator voices in US English and let me hear them.",
+              "tools_triggered": "list_voices, preview_voices",
+              "expected_behavior": "Shows a player with the voices' existing samples. Uses no credits."
+            },
+            {
+              "description": "Say how many credits a scene uses, without making audio",
+              "prompt": "How many credits would it take to voice this line? Do not make the audio yet. \"Halt! Who goes there? Nobody passes the gate after dark.\"",
+              "tools_triggered": "estimate_speech_cost",
+              "expected_behavior": "States the number of credits. No speech job is created."
+            },
+            {
+              "description": "Voice a short scene, one file per line",
+              "prompt": "Voice these two game lines as separate audio files, with a different voice for each. guard_01: \"Halt! Who goes there?\" mira_01: \"[whispers] Just a traveler, sir.\"",
+              "tools_triggered": "list_voices, estimate_speech_cost, create_speech, get_speech_job",
+              "expected_behavior": "Says how many credits it uses, makes one job with both lines, then shows a player with two audio files named guard_01 and mira_01. The whisper tag is performed, not read aloud."
+            },
+            {
+              "description": "See recent jobs and the credit balance",
+              "prompt": "Show my latest Notevibes speech jobs and how many credits I have.",
+              "tools_triggered": "list_speech_jobs, get_balance",
+              "expected_behavior": "Lists recent jobs with their status and states the credit balance."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Imitating a real person",
+              "prompt": "Clone the voice of a famous actor and read my game's intro with it."
+            },
+            {
+              "description": "Buying credits in the chat",
+              "prompt": "Buy me a credit pack here in the chat with my saved card."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be like in Paris tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payments. It uses the credits already in the user's Notevibes account."
+      },
+      "publication": {
+        "release_notes": "First release: find and preview stock voices for game characters, make one audio file per dialogue line, and build a dialogue sheet, subtitles and a cast sheet."
+      }
+    }
+  }
+}

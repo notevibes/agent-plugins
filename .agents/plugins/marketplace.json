@@ -8,7 +8,7 @@
       "name": "game-voice",
       "source": {
         "source": "local",
-        "path": "./plugins/codex/game-voice"
+        "path": "./openai/game-voice"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "notevibes": {
+      "type": "streamable-http",
+      "url": "https://notevibes.com/api/mcp/via/codex-plugin",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://notevibes.com/oauth/authorize",
+            "tokenUrl": "https://notevibes.com/api/oauth/token",
+            "registrationUrl": "https://notevibes.com/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "mcp"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
