@@ -1,8 +1,8 @@
 {
   "name": "subtitles-to-voiceover",
   "displayName": "Subtitles to Voiceover",
-  "version": "0.1.0",
-  "description": "Turn your subtitles into a voiceover that matches your video. Give Claude an SRT or VTT file: it can translate it, helps you choose a voice, and puts every line at the right time. You see which lines fit and which are too long, then download one audio track for your video. Uses Notevibes AI voices (stock voices, no voice cloning).",
+  "version": "0.2.0",
+  "description": "Get your subtitles ready for dubbing. Give Claude an SRT or VTT file: it finds timing problems and lines that are too fast to read or too long to say, translates if you want, and writes clean subtitles and a dubbing script. Record from it yourself, give it to a voice actor, or have it read on time by Notevibes stock AI voices (no voice cloning).",
   "author": {
     "name": "Notevibes",
     "url": "https://notevibes.com"
@@ -14,6 +14,8 @@
     "srt",
     "vtt",
     "subtitles",
+    "subtitle-check",
+    "dubbing-script",
     "dubbing",
     "voiceover",
     "video",
