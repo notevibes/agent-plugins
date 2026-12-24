@@ -13,7 +13,8 @@ Follow these steps in order. Ask the user only where a step says so.
 
 - **Stock voices only.** Use only voice ids returned by `list_voices`. Never clone a voice, never build a voice from a recording, and never imitate a real or named person (an actor, a celebrity, a public figure), even if the user asks. If they ask, say this tool only uses stock voices and offer the closest stock voice by description (age, tone, accent).
 - **Do not change the words** of the script unless the user asks.
-- **Making audio uses the user's Notevibes credits.** Only make it when the user asked for spoken audio, and always tell them how many credits it will use before you start (step 4).
+- **Nothing is voiced or charged** until the user has seen which lines will be voiced and the cost, and said yes (step 4).
+- **Only the lines being voiced go to Notevibes.** Steps 1 to 3 send nothing. In step 4, send only the text of the lines the user chose, with their ids, voices and styles, and short voice descriptions for the search. Never send project files, code or other content.
 
 ## 1. Find every dialogue line
 
@@ -38,7 +39,7 @@ Ids must be unique and must not change between runs: later steps and the game ke
 - **Subtitles:** write caption data per line in the format the game uses: the engine's own localization or subtitle format if it has one, otherwise one SRT file per scene (`dialogue/subtitles/<scene>.srt`) or a `subtitle` field in the sheet. Keep the line id with each entry. If lines are voiced later, update the timings from the audio lengths.
 - **Cast sheet:** write `dialogue/cast.json` with one entry per character: name, a short description (age, temperament, way of speaking, from the script), the scenes they appear in and their line count. The `voice` and `style` fields stay empty until step 4.
 
-Show the user a short summary of the sheet, subtitles and cast. Steps 1 to 3 are a complete result on their own; ask whether they also want the lines voiced.
+Show the user a short summary of the sheet, subtitles and cast. Steps 1 to 3 are a complete result on their own. Ask whether they also want lines voiced, and say in the question that voicing sends the text of those lines to Notevibes (notevibes.com). Go to step 4 only if they say yes.
 
 ## 4. Optional: voice the lines with stock voices
 
@@ -48,7 +49,7 @@ Only if the user wants spoken dialogue. You have the Notevibes MCP tools: `list_
 
 **Acting.** Natural voices (ids with `Chirp3-HD`) perform inline bracket tags: sounds and pauses anywhere (`[laughs]`, `[sighs]`, `[short pause]`, `[long pause]`), a mood at the very start of a line (`[whispers]`, `[tense]`; a mood tag later in the line is dropped), and `[pronounce Nguyen as win]` for names the voice gets wrong. Use them where the line's notes call for them, not on every line. Tags go only in the text sent for speech, never into the dialogue sheet or subtitles.
 
-**Credits.** Making audio uses the user's Notevibes credits, and credits spent on finished audio do not come back. Before each `create_speech`, call `estimate_speech_cost` with the same `lines` and tell the user in one short sentence what will be voiced and how many credits it will use, plus any `warnings` (tags that will not be performed). If the user asked for the audio, then go on and make it without a second confirmation. If they did not clearly ask for it, or asked to approve the cost, wait for their yes. If `create_speech` fails because the balance is short, call `buy_credits` with the credits still needed, show the price and its checkout link, and wait until the user says they paid. Never retry in a loop. If the batch is large and not urgent, offer `delivery: "overnight"`: it costs half and arrives within a day (Chirp3-HD voices only). Do not promise a time for overnight jobs.
+**Cost first.** Making audio uses the user's Notevibes credits, and credits spent on finished audio do not come back. Before each `create_speech`, call `estimate_speech_cost` with the same `lines`. Tell the user which lines will be sent to Notevibes to be voiced and how many credits it will use, plus any `warnings` (tags that will not be performed), and ask them to confirm. Call `create_speech` only after they say yes. If `create_speech` fails because the balance is short, call `buy_credits` with the credits still needed, show the price and its checkout link, and wait until the user says they paid. Never retry in a loop. If the batch is large and not urgent, offer `delivery: "overnight"`: it costs half and arrives within a day (Chirp3-HD voices only). Do not promise a time for overnight jobs.
 
 **Make the audio.** Call `create_speech` with `lines`: one entry per line with its sheet `id`, `text`, `voice` and `style`. Send one request per scene or act, and give each request an `idempotencyKey` (for example `act1-v1`) so a retry does not charge twice. Poll `get_speech_job` until `status` is `completed` or `failed`. When completed, save the files from `result.zipUrl` right away (the link lasts one hour; call `get_speech_job` again for a fresh one) into the folder the user wants, by default `assets/voice/<scene>/`. The archive holds one MP3 per line, named by its line id, plus `index.json`. Keep `index.json`.
 
